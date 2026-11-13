@@ -81,7 +81,7 @@ watch(localQuery, (val) => {
           ref="inputRef"
           type="text"
           :value="localQuery"
-          placeholder="搜尋直播標題..."
+          placeholder="搜尋標題或直接選取"
           class="w-full rounded-xl py-3 pl-10 pr-4 text-base text-gray-900 placeholder:text-gray-400 outline-none transition placeholder:italic focus:outline-none focus:ring-2 focus:ring-indigo-300 focus-within:border-indigo-300"
           @input="localQuery = ($event.target as HTMLInputElement).value"
           @focus="isOpen = true"
@@ -114,6 +114,14 @@ watch(localQuery, (val) => {
       找不到匹配的直播標題，請嘗試其他關鍵字
     </div>
 
+    <!-- Result count hint (below search box) -->
+    <div v-if="filteredTitles.length > 0" class="px-3 py-1.5 text-xs text-gray-500 flex items-center gap-1">
+      <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5v10m3-3h6M6 7h12m-6 10h6m-6-2h6m-6-2h6m-6-2h6" />
+      </svg>
+      顯示 {{ filteredTitles.length }} 條可選取結果
+    </div>
+
     <!-- Dropdown -->
     <Transition
       v-if="filteredTitles.length > 0"
@@ -138,6 +146,14 @@ watch(localQuery, (val) => {
         </div>
       </div>
     </Transition>
+
+    <!-- Selected title hint (above search box) -->
+    <div v-if="selectedTitle" class="px-3 py-1 text-xs text-gray-600 flex items-center gap-1">
+      <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      已選取：{{ selectedTitle }}
+    </div>
   </div>
 </template>
 
