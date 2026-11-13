@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import SearchBar from './components/SearchBar.vue'
 import FilterBar from './components/FilterBar.vue'
 import StreamCard from './components/StreamCard.vue'
@@ -7,6 +7,7 @@ import { useStreamData } from './composables/useStreamData'
 import type { URLSource } from './types'
 
 const {
+  rawData,
   filteredData,
   isLoading,
   error,
@@ -18,7 +19,24 @@ const {
   activeChips,
   clearAllFilters,
   fetchAndParse,
+  selectedTitle,
 } = useStreamData()
+
+console.log('[App] selectedTitle is ref:', typeof selectedTitle, 'value:', selectedTitle?.value)
+
+const streamTitles = computed(() =>
+  rawData.value.map((s) => s.streamTitle).sort()
+)
+
+const selectedTitleValue = computed(() => selectedTitle.value)
+const isSearchActive = computed(() => selectedTitle.value !== null)
+
+function handleSelectedTitle(val: string | null) {
+  console.log('[App] handleSelectedTitle called with:', val)
+  if (selectedTitle.value !== undefined && selectedTitle.value !== null) {
+    selectedTitle.value = val
+  }
+}
 
 onMounted(fetchAndParse)
 </script>
@@ -30,7 +48,12 @@ onMounted(fetchAndParse)
         <h1 class="mb-5 text-2xl font-bold text-gray-900">直播清單</h1>
 
         <div class="flex flex-col gap-4">
-          <SearchBar v-model:query="searchQuery" />
+          <SearchBar
+            v-model:query="searchQuery"
+            :titles="streamTitles"
+            :selected-title="selectedTitleValue"
+            @selected-title="handleSelectedTitle"
+          />
           <FilterBar
             :platforms="availablePlatforms"
             :years="availableYears"
@@ -41,6 +64,7 @@ onMounted(fetchAndParse)
             :is-popular="filters.isPopular"
             :is-collab="filters.isCollab"
             :chips="activeChips"
+            :disabled="isSearchActive"
             @update:selected-platforms="(v: string[]) => (filters.platforms = v)"
             @update:selected-years="(v: string[]) => (filters.years = v)"
             @update:selected-sources="(v: URLSource[]) => (filters.sources = v)"

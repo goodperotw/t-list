@@ -154,6 +154,7 @@ export function useStreamData() {
   })
 
   const searchQuery = ref('')
+  const selectedTitle = ref<string | null>(null)
 
   const availablePlatforms = computed(() => {
     const set = new Set(rawData.value.map((s) => s.platform).filter(Boolean))
@@ -198,6 +199,10 @@ export function useStreamData() {
 
     if (filters.isCollab !== null) {
       result = result.filter((s) => s.isCollab === filters.isCollab)
+    }
+
+    if (selectedTitle.value) {
+      result = result.filter((s) => s.streamTitle === selectedTitle.value)
     }
 
     if (searchQuery.value.trim() && fuse) {
@@ -268,6 +273,7 @@ export function useStreamData() {
     filters.isPopular = null
     filters.isCollab = null
     searchQuery.value = ''
+    selectedTitle.value = null
   }
 
   function applyRows(rows: string[][]) {
@@ -307,6 +313,9 @@ export function useStreamData() {
     }
   }
 
+  console.log('[useStreamData] returning selectedTitle:', selectedTitle)
+  console.log('[useStreamData] selectedTitle.value:', selectedTitle.value)
+  console.log('[useStreamData] selectedTitle is ref:', typeof selectedTitle, selectedTitle && 'value' in selectedTitle)
   return {
     rawData,
     filteredData,
@@ -314,6 +323,7 @@ export function useStreamData() {
     error,
     filters,
     searchQuery,
+    selectedTitle,
     availablePlatforms,
     availableYears,
     availableSources,

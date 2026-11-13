@@ -13,6 +13,7 @@ const props = defineProps<{
   isPopular: boolean | null
   isCollab: boolean | null
   chips: { key: string; label: string }[]
+  disabled?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -109,7 +110,7 @@ const panelClass =
 </script>
 
 <template>
-  <div ref="rootEl" class="space-y-3">
+  <div ref="rootEl" class="space-y-3" :class="props.disabled ? 'opacity-40 pointer-events-none' : ''">
     <div class="flex flex-wrap gap-3">
       <div class="relative">
         <button
