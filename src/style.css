@@ -1,21 +1,176 @@
 @import "tailwindcss";
 
+/* 文字陰影 */
+h1, h2, h3, .font-bold {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+h1:hover, h2:hover, h3:hover {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* 響應式字體大小 */
+@media (max-width: 640px) {
+  /* 手機版：較大字體以確保易讀性 */
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.125rem; }
+  p { font-size: 0.9375rem; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* 平板版：適中字體 */
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  p { font-size: 1rem; }
+}
+
+/* 淡入效果 */
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 卡片依次出現的 stagger 效果 */
 .card-enter-from,
 .card-leave-to {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(16px) scale(0.95);
 }
 .card-enter-active,
 .card-leave-active {
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition: opacity 250ms cubic-bezier(0.32, 0, 0.23, 1),
+              transform 250ms cubic-bezier(0.32, 0, 0.23, 1);
+}
+.card-enter-to,
+.card-leave-from {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 .card-leave-active {
   position: absolute;
 }
 
-.fade-enter-from {
-  opacity: 0;
+/* 卡片依次出現，每個比前一個慢 70ms */
+.card:not(:last-child) {
+  transition-delay: 70ms;
 }
-.fade-enter-active {
-  transition: opacity 300ms ease;
+.card:nth-child(2) {
+  transition-delay: 140ms;
+}
+.card:nth-child(3) {
+  transition-delay: 210ms;
+}
+.card:nth-child(4) {
+  transition-delay: 280ms;
+}
+.card:nth-child(5) {
+  transition-delay: 350ms;
+}
+.card:nth-child(6) {
+  transition-delay: 420ms;
+}
+.card:nth-child(7) {
+  transition-delay: 490ms;
+}
+.card:nth-child(8) {
+  transition-delay: 560ms;
+}
+.card:nth-child(9) {
+  transition-delay: 630ms;
+}
+.card:nth-child(10) {
+  transition-delay: 700ms;
+}
+.card:nth-child(11) {
+  transition-delay: 770ms;
+}
+.card:nth-child(12) {
+  transition-delay: 840ms;
+}
+
+/* 脈動動畫（用於空狀態和載入狀態） */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* 紅色閃爍動畫（用於錯誤狀態） */
+@keyframes flash-red {
+  0%, 100% {
+    opacity: 1;
+    background-color: rgba(239, 68, 68, 0.1);
+  }
+  50% {
+    opacity: 0.9;
+    background-color: rgba(239, 68, 68, 0.3);
+  }
+}
+.flash-red {
+  animation: flash-red 1.5s ease-in-out infinite;
+}
+
+/* 旋轉動畫（用於載入狀態） */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* 響應式字體大小 */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.125rem; }
+  p { font-size: 0.9375rem; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  p { font-size: 1rem; }
+}
+
+/* 響應式卡片寬度 */
+@media (max-width: 640px) {
+  img {
+    max-height: 100px;
+  }
+}
+
+/* 手機版：間距調整 */
+@media (max-width: 640px) {
+  .gap-4 { gap: 0.75rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.625rem; }
+}
+
+/* 平板版：適中佈局 */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .gap-4 { gap: 1rem; }
+  .gap-2 { gap: 0.5rem; }
 }

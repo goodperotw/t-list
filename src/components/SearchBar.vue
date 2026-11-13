@@ -60,8 +60,8 @@ watch(localQuery, (val) => {
 
 <template>
   <div ref="rootEl" class="relative">
-    <div class="flex rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden transition focus-within:ring-2 focus-within:ring-indigo-100"
-      :class="isOpen ? 'border-indigo-400' : ''">
+    <div class="flex rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden transition focus-within:ring-2 focus-within:ring-indigo-300"
+      :class="isOpen ? 'border-indigo-500 ring-2 ring-indigo-100' : ''">
       <!-- Search icon + input -->
       <div class="relative flex items-center flex-1">
         <svg
@@ -81,8 +81,8 @@ watch(localQuery, (val) => {
           ref="inputRef"
           type="text"
           :value="localQuery"
-          placeholder="搜尋直播标题..."
-          class="w-full rounded-xl py-2.5 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:outline-none"
+          placeholder="搜尋直播標題..."
+          class="w-full rounded-xl py-3 pl-10 pr-4 text-base text-gray-900 placeholder:text-gray-400 outline-none transition placeholder:italic focus:outline-none focus:ring-2 focus:ring-indigo-300 focus-within:border-indigo-300"
           @input="localQuery = ($event.target as HTMLInputElement).value"
           @focus="isOpen = true"
           @keydown.esc="closeDropdown"
@@ -101,11 +101,17 @@ watch(localQuery, (val) => {
       <!-- Clear button -->
       <button
         v-if="localQuery || props.selectedTitle"
-        class="cursor-pointer border-l border-l-gray-200 px-3 text-gray-500 hover:text-gray-700 transition"
+        class="cursor-pointer border-l border-l-gray-200 px-3 py-1.5 text-sm font-medium transition hover:text-red-600"
+        :class="localQuery ? 'text-red-600' : 'text-gray-400'"
         @click="localQuery = ''; props.selectedTitle && emit('selectedTitle', null)"
       >
         清除
       </button>
+    </div>
+
+    <!-- No results hint -->
+    <div v-if="isOpen && filteredTitles.length === 0 && localQuery" class="p-4 text-center text-sm text-gray-500">
+      找不到匹配的直播標題，請嘗試其他關鍵字
     </div>
 
     <!-- Dropdown -->
@@ -117,18 +123,18 @@ watch(localQuery, (val) => {
       <div
         v-show="isOpen"
         ref="listRef"
-        class="absolute top-full left-0 right-0 mt-1 max-h-72 overflow-auto rounded-b-xl border-x border-b border-gray-200 bg-white shadow-lg z-10"
+        class="absolute top-full left-0 right-0 mt-1.5 max-h-72 overflow-auto rounded-b-lg border-x border-b border-gray-200 bg-white shadow-lg z-10"
       >
         <div
           v-for="title in filteredTitles"
           :key="title"
-          class="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm text-gray-700 transition hover:bg-indigo-50 hover:text-indigo-900"
+          class="flex cursor-pointer items-center gap-1.5 px-2.5 py-1.5 text-sm text-gray-700 transition hover:bg-indigo-50 hover:text-indigo-900 hover:border-indigo-200"
           @click="selectTitle(title)"
         >
           <svg class="h-4 w-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7L15 17L5 17ZM15 7L21 13L15 13Z" />
           </svg>
-          <span class="truncate">{{ title }}</span>
+          <span class="truncate font-medium text-gray-900 hover:text-indigo-700">{{ title }}</span>
         </div>
       </div>
     </Transition>
