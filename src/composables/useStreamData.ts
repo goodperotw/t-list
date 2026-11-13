@@ -1,6 +1,5 @@
 import { ref, computed, reactive } from 'vue'
 import ky from 'ky'
-import Fuse from 'fuse.js'
 import type { Stream, StreamURL, URLSource, URLType, FilterState } from '../types'
 
 const SHEETS_CSV_URL =
@@ -174,8 +173,6 @@ export function useStreamData() {
     return [...set].sort()
   })
 
-  let fuse: Fuse<Stream> | null = null
-
   const filteredData = computed(() => {
     let result = rawData.value
 
@@ -205,10 +202,9 @@ export function useStreamData() {
       result = result.filter((s) => s.streamTitle === selectedTitle.value)
     }
 
-    if (searchQuery.value.trim() && fuse) {
-      const searchResults = fuse.search(searchQuery.value)
-      const searchSet = new Set(searchResults.map((r) => r.item))
-      result = result.filter((s) => searchSet.has(s))
+    if (searchQuery.value.trim()) {
+      const query = searchQuery.value.toLowerCase()
+      result = result.filter((s) => s.streamTitle.toLowerCase().includes(query))
     }
 
     return result
@@ -281,12 +277,6 @@ export function useStreamData() {
     const headerRows = firstRowFirstCell.includes('標題') ? 2 : 1
     const dataRows = rows.slice(headerRows)
     rawData.value = dataRows.map(parseStreamRow).filter((s) => s.streamTitle)
-
-    fuse = new Fuse(rawData.value, {
-      keys: ['streamTitle'],
-      threshold: 0.4,
-      includeScore: true,
-    })
   }
 
   async function fetchAndParse() {
