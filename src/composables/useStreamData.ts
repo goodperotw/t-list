@@ -69,7 +69,7 @@ function parseURL(rawUrl: string): StreamURL | null {
   let title: string
   let type: URLType
 
-  if (trimmed.includes('playlist')) {
+  if (trimmed.includes('playlist') || /twitch\.tv\/collections/.test(trimmed)) {
     title = '實況清單'
     type = '實況清單'
   } else if (
